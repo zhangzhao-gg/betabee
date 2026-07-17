@@ -1,0 +1,277 @@
+<!--
+  [INPUT]: 依赖 Tailwind CDN、Google Fonts 与 Material Symbols 的表单渲染能力
+  [OUTPUT]: 对外提供产品网址及可选分析上下文的提交界面
+  [POS]: ui 模块的任务配置页原型，承接首页并启动分析流程
+  [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
+-->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analyze your product | BetaBee</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#684000",
+                    "outline-variant": "#d3c5ac",
+                    "surface-dim": "#dadada",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "inverse-primary": "#f9bd22",
+                    "secondary-fixed": "#ffddb8",
+                    "on-surface": "#1a1c1c",
+                    "secondary": "#855300",
+                    "on-tertiary-fixed": "#121c28",
+                    "secondary-container": "#fea619",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-tertiary-container": "#4a5462",
+                    "outline": "#817661",
+                    "inverse-on-surface": "#f0f1f1",
+                    "primary-container": "#fbbf24",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-variant": "#e2e2e2",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#6c4f00",
+                    "on-tertiary-fixed-variant": "#3e4755",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc7d8",
+                    "tertiary-fixed": "#d9e3f4",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-background": "#1a1c1c",
+                    "tertiary": "#555f6d",
+                    "surface-bright": "#f9f9f9",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#795900",
+                    "tertiary-container": "#bfc9da",
+                    "primary-fixed-dim": "#f9bd22",
+                    "on-secondary-fixed": "#2a1700",
+                    "primary": "#795900",
+                    "on-error-container": "#93000a",
+                    "surface": "#f9f9f9",
+                    "background": "#f9f9f9",
+                    "inverse-surface": "#2f3131",
+                    "on-primary-fixed": "#261a00",
+                    "on-primary-fixed-variant": "#5c4300",
+                    "on-surface-variant": "#4f4633",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdf9f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "40px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "max-width": "1200px",
+                    "md": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; color: #1a1c1c; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hive-grid { background-image: radial-gradient(#d3c5ac 0.5px, transparent 0.5px); background-size: 24px 24px; opacity: 0.2; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopNavBar (Shared Component) -->
+<nav class="sticky top-0 w-full bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm z-50">
+<div class="flex justify-between items-center h-16 px-gutter max-w-max-width mx-auto">
+<div class="flex items-center gap-sm">
+<img alt="BetaBee Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyjCk01GHI-xY5G5G0vHbxR0npPSTjH7JwfooTLtMcEDC3NGYadoRqWg0DdqdVCnVWIIzX-B9mDLauusah1I6EZRZ9IiTFWZLEjkfB6r4MsTlQUkbjZuSiWhlLLnuRYS8PbB6OrsfI0IyrRiT45FclHKojZ14Pz4r0NFd9R4dfEXvvUZ_wcB05xH-424vWz5-xEQ8w4b91AH_2HwfTsCRtSZuANGhNt4-3UjV187fkPZV5MMMjFOUo_Q"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">BetaBee</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">How it works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Demo</a>
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Report</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">About</a>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-opacity-90 transition-all duration-200">Try BetaBee</button>
+</div>
+<button class="md:hidden material-symbols-outlined text-on-surface">menu</button>
+</div>
+</nav>
+<main class="flex-grow relative flex flex-col items-center justify-center py-xl px-margin-mobile md:px-margin-desktop">
+<!-- Atmospheric Background Element -->
+<div class="absolute inset-0 hive-grid pointer-events-none"></div>
+<div class="relative w-full max-w-2xl text-center space-y-lg">
+<!-- Header Section -->
+<div class="space-y-sm">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Analyze your product</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">
+                    Paste your product URL and BetaBee will generate a first-impression feedback report from your AI users.
+                </p>
+</div>
+<!-- Main Analysis Form -->
+<div class="w-full space-y-lg mt-xl">
+<div class="flex flex-col md:flex-row gap-base p-base bg-white rounded-xl border border-outline-variant shadow-sm focus-within:ring-2 focus-within:ring-primary-container/30 transition-all">
+<input class="flex-grow px-lg py-md rounded-lg border-none focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="https://yourproduct.com" required="" type="url"/>
+<button class="bg-primary-container text-on-primary-container px-xl py-md rounded-lg font-headline-md text-body-md font-bold hover:scale-[1.02] active:scale-95 transition-transform">
+                        Start analysis
+                    </button>
+</div>
+<!-- Optional Fields (Hive Layout) -->
+<details class="group">
+<summary class="list-none cursor-pointer flex items-center justify-center gap-xs font-label-md text-label-md text-outline hover:text-primary transition-colors">
+                        Advanced Options <span class="material-symbols-outlined text-[16px] group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mt-lg animate-in fade-in slide-in-from-top-4 duration-300">
+<div class="flex flex-col text-left gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Product Name</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. MySaaS" type="text"/>
+</div>
+<div class="flex flex-col text-left gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Target Audience</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Indie Hackers" type="text"/>
+</div>
+<div class="flex flex-col text-left gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Specific Feedback Area</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Onboarding flow" type="text"/>
+</div>
+</div>
+</details>
+</div>
+<!-- "What you'll get" Preview Card -->
+<div class="mt-xl pt-xl border-t border-outline-variant/30 max-w-xl mx-auto">
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-lg">What you'll get</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Feature 1 -->
+<div class="flex flex-col items-center gap-sm p-lg bg-white rounded-xl border border-outline-variant hover:border-primary-container transition-colors shadow-sm">
+<div class="h-12 w-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div class="text-center">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Personas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 unique user archetypes</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex flex-col items-center gap-sm p-lg bg-white rounded-xl border border-outline-variant hover:border-primary-container transition-colors shadow-sm">
+<div class="h-12 w-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+</div>
+<div class="text-center">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Positioning</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Market fit &amp; messaging</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="flex flex-col items-center gap-sm p-lg bg-white rounded-xl border border-outline-variant hover:border-primary-container transition-colors shadow-sm">
+<div class="h-12 w-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="text-center">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Suggestions</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Actionable UX quick wins</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container dark:bg-surface-dim border-t border-outline-variant w-full mt-xl">
+<div class="py-lg px-gutter max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">BetaBee</span>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-90">© 2024 BetaBee AI. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:underline decoration-primary transition-all" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:underline decoration-primary transition-all" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:underline decoration-primary transition-all" href="#">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:underline decoration-primary transition-all" href="#">Twitter</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:underline decoration-primary transition-all" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Micro-interaction: Update placeholder based on context
+        const examples = [
+            'https://apple.com',
+            'https://notion.so',
+            'https://linear.app',
+            'https://figma.com'
+        ];
+        let i = 0;
+        const input = document.querySelector('input[type="url"]');
+
+        setInterval(() => {
+            input.placeholder = examples[i];
+            i = (i + 1) % examples.length;
+        }, 3000);
+
+        // Click handler for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const circle = document.createElement('div');
+                circle.style.position = 'absolute';
+                circle.style.top = `${e.clientY - rect.top}px`;
+                circle.style.left = `${e.clientX - rect.left}px`;
+                circle.style.width = '1px';
+                circle.style.height = '1px';
+                circle.style.borderRadius = '50%';
+                circle.style.background = 'rgba(255,255,255,0.4)';
+                circle.style.transform = 'scale(0)';
+                circle.style.transition = 'transform 0.5s ease-out, opacity 0.5s ease-out';
+                btn.style.position = 'relative';
+                btn.style.overflow = 'hidden';
+                btn.appendChild(circle);
+
+                requestAnimationFrame(() => {
+                    circle.style.transform = 'scale(300)';
+                    circle.style.opacity = '0';
+                });
+
+                setTimeout(() => circle.remove(), 600);
+            });
+        });
+    </script>
+</body></html>

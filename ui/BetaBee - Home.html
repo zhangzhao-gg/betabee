@@ -1,0 +1,416 @@
+<!--
+  [INPUT]: 依赖 Tailwind CDN、Google Fonts 与 Material Symbols 的页面渲染能力
+  [OUTPUT]: 对外提供 BetaBee 产品定位、价值说明与开始分析入口
+  [POS]: ui 模块的产品首页原型，是分析流程的叙事起点
+  [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
+-->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BetaBee - Your First 100 AI Users</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#684000",
+                    "outline-variant": "#d3c5ac",
+                    "surface-dim": "#dadada",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "inverse-primary": "#f9bd22",
+                    "secondary-fixed": "#ffddb8",
+                    "on-surface": "#1a1c1c",
+                    "secondary": "#855300",
+                    "on-tertiary-fixed": "#121c28",
+                    "secondary-container": "#fea619",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-tertiary-container": "#4a5462",
+                    "outline": "#817661",
+                    "inverse-on-surface": "#f0f1f1",
+                    "primary-container": "#fbbf24",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-variant": "#e2e2e2",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#6c4f00",
+                    "on-tertiary-fixed-variant": "#3e4755",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc7d8",
+                    "tertiary-fixed": "#d9e3f4",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-background": "#1a1c1c",
+                    "tertiary": "#555f6d",
+                    "surface-bright": "#f9f9f9",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#795900",
+                    "tertiary-container": "#bfc9da",
+                    "primary-fixed-dim": "#f9bd22",
+                    "on-secondary-fixed": "#2a1700",
+                    "primary": "#795900",
+                    "on-error-container": "#93000a",
+                    "surface": "#f9f9f9",
+                    "background": "#f9f9f9",
+                    "inverse-surface": "#2f3131",
+                    "on-primary-fixed": "#261a00",
+                    "on-primary-fixed-variant": "#5c4300",
+                    "on-surface-variant": "#4f4633",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdf9f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "40px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "max-width": "1200px",
+                    "md": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hive-grid {
+            background-image: radial-gradient(#d3c5ac 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E5E7EB;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full bg-surface/80 backdrop-blur-md z-50 border-b border-outline-variant shadow-sm">
+<div class="flex justify-between items-center h-16 px-gutter max-w-max-width mx-auto">
+<div class="flex items-center gap-2">
+<img alt="BetaBee Logo" class="w-8 h-8 rounded-lg shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyjCk01GHI-xY5G5G0vHbxR0npPSTjH7JwfooTLtMcEDC3NGYadoRqWg0DdqdVCnVWIIzX-B9mDLauusah1I6EZRZ9IiTFWZLEjkfB6r4MsTlQUkbjZuSiWhlLLnuRYS8PbB6OrsfI0IyrRiT45FclHKojZ14Pz4r0NFd9R4dfEXvvUZ_wcB05xH-424vWz5-xEQ8w4b91AH_2HwfTsCRtSZuANGhNt4-3UjV187fkPZV5MMMjFOUo_Q"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">BetaBee</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">How it works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Demo</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Report</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">About</a>
+</nav>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-semibold hover:bg-primary-container/90 transition-all shadow-sm">
+                Try BetaBee
+            </button>
+</div>
+</header>
+<main class="hive-grid">
+<!-- Hero Section -->
+<section class="max-w-max-width mx-auto px-gutter pt-20 pb-32 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-label-sm font-label-sm mb-6 border border-primary-container">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                Beta access now open
+            </div>
+<h1 class="font-headline-xl text-headline-xl mb-6 max-w-3xl leading-tight">
+                Your first <span class="text-primary">100 AI users.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
+                Understand what people see before they ever sign up. Get a deep-dive feedback report from 100 simulated AI personas in minutes.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 mb-20">
+<button class="px-8 py-4 bg-primary-container text-on-primary-container rounded-xl font-bold text-body-lg shadow-md hover:translate-y-[-2px] transition-all">
+                    Analyze my product
+                </button>
+<button class="px-8 py-4 bg-white border border-outline-variant text-on-surface rounded-xl font-bold text-body-lg shadow-sm hover:bg-surface-container-low transition-all">
+                    View sample report
+                </button>
+</div>
+<!-- Hero Visual: Preview & Floating Cards -->
+<div class="relative w-full max-w-4xl mx-auto">
+<div class="bg-white border border-outline-variant rounded-2xl shadow-2xl overflow-hidden p-8 text-left">
+<div class="flex items-center justify-between mb-8 pb-4 border-b border-surface-container">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">insights</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Feedback Report</h3>
+<p class="text-on-surface-variant text-body-sm">Landing Page: getbetabee.com</p>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-tertiary-container/30 text-on-tertiary-container rounded-full text-label-sm">High Precision</span>
+<span class="px-3 py-1 bg-secondary-container/30 text-on-secondary-container rounded-full text-label-sm">100 Samples</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="col-span-2 space-y-4">
+<div class="h-4 bg-surface-container rounded-full w-3/4"></div>
+<div class="h-4 bg-surface-container rounded-full w-full"></div>
+<div class="h-4 bg-surface-container rounded-full w-5/6"></div>
+<div class="pt-4 grid grid-cols-2 gap-4">
+<div class="h-32 bg-surface-container-low rounded-xl border border-dashed border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">bar_chart</span>
+</div>
+<div class="h-32 bg-surface-container-low rounded-xl border border-dashed border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">pie_chart</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-primary-fixed/30 rounded-xl">
+<p class="font-bold text-on-primary-fixed-variant text-body-sm">Key Insight</p>
+<p class="text-body-sm mt-1">Users are confused by the pricing toggle on mobile devices.</p>
+</div>
+<div class="p-4 bg-secondary-fixed/30 rounded-xl">
+<p class="font-bold text-on-secondary-fixed-variant text-body-sm">Positive Signal</p>
+<p class="text-body-sm mt-1">Headline clarity score: 9.4/10</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Avatar Cards -->
+<div class="absolute -top-10 -left-6 md:-left-20 animate-float">
+<div class="glass-card p-4 rounded-xl shadow-lg flex items-center gap-3 w-64">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center border border-blue-200">
+<span class="material-symbols-outlined text-blue-600">face</span>
+</div>
+<div>
+<p class="font-bold text-sm">Persona #42: Sarah</p>
+<p class="text-xs text-on-surface-variant">"Is this tool for me?"</p>
+</div>
+</div>
+</div>
+<div class="absolute top-1/2 -right-6 md:-right-16 animate-float-delayed">
+<div class="glass-card p-4 rounded-xl shadow-lg flex items-center gap-3 w-64">
+<div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center border border-amber-200">
+<span class="material-symbols-outlined text-amber-600">face_3</span>
+</div>
+<div>
+<p class="font-bold text-sm">Persona #89: Alex</p>
+<p class="text-xs text-on-surface-variant">"Buttons look clickable."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works Section -->
+<section class="bg-white py-32 border-y border-outline-variant">
+<div class="max-w-max-width mx-auto px-gutter">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">How it works</h2>
+<p class="text-on-surface-variant text-body-lg">Get real insights without the wait.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+<!-- Connector line for desktop -->
+<div class="hidden md:block absolute top-1/3 left-0 w-full h-px bg-outline-variant/30 -z-0"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container rounded-2xl flex items-center justify-center mb-6 shadow-sm ring-4 ring-white">
+<span class="material-symbols-outlined text-primary text-3xl">link</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">1. Paste URL</h4>
+<p class="text-on-surface-variant text-body-md">Connect your landing page or app prototype in seconds.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container rounded-2xl flex items-center justify-center mb-6 shadow-sm ring-4 ring-white">
+<span class="material-symbols-outlined text-primary text-3xl">group</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">2. Meet AI users</h4>
+<p class="text-on-surface-variant text-body-md">We generate 100 personas matching your target demographic.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container rounded-2xl flex items-center justify-center mb-6 shadow-sm ring-4 ring-white">
+<span class="material-symbols-outlined text-primary text-3xl">task_alt</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">3. Get feedback</h4>
+<p class="text-on-surface-variant text-body-md">Receive a structured report on conversion and UX issues.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- What You'll Learn Section (Bento-style Grid) -->
+<section class="py-32 max-w-max-width mx-auto px-gutter">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">What you'll learn</h2>
+<p class="text-on-surface-variant text-body-lg max-w-xl mx-auto">Skip the guesswork and see your product through the eyes of diverse users.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-2 bg-white p-8 rounded-2xl border border-outline-variant hover:border-primary/50 transition-colors">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Understanding</h3>
+<p class="text-on-surface-variant text-body-md">Do users actually get what you do? We measure clarity of your unique value proposition across every user type.</p>
+</div>
+<div class="bg-white p-8 rounded-2xl border border-outline-variant hover:border-primary/50 transition-colors">
+<div class="w-12 h-12 bg-error-container/20 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Confusion</h3>
+<p class="text-on-surface-variant text-body-md">Pinpoint the exact elements causing friction or hesitation.</p>
+</div>
+<div class="bg-white p-8 rounded-2xl border border-outline-variant hover:border-primary/50 transition-colors">
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary">logout</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Exit points</h3>
+<p class="text-on-surface-variant text-body-md">Where do people drop off? Identify conversion killers.</p>
+</div>
+<div class="md:col-span-4 bg-primary-fixed/10 p-12 rounded-2xl border border-primary/20 flex flex-col md:flex-row items-center gap-12">
+<div class="flex-1">
+<div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary-container">build</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-4">Actionable Fixes</h3>
+<p class="text-on-surface-variant text-body-md text-lg">We don't just point out problems. Every BetaBee report comes with specific, prioritized recommendations to improve your conversion rate and user experience.</p>
+</div>
+<div class="flex-1 w-full">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant">
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-600 mt-1">check_circle</span>
+<span>Move CTA higher on mobile view</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-600 mt-1">check_circle</span>
+<span>Simplify pricing tier terminology</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-600 mt-1">check_circle</span>
+<span>Increase contrast of subheadline</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Built For Section -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-max-width mx-auto px-gutter text-center">
+<p class="font-label-md text-label-md text-on-surface-variant mb-12 uppercase tracking-widest">Empowering the new age of builders</p>
+<div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-8 opacity-60 grayscale hover:grayscale-0 transition-all">
+<div class="flex items-center gap-2 font-headline-md text-headline-md">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        Indie hackers
+                    </div>
+<div class="flex items-center gap-2 font-headline-md text-headline-md">
+<span class="material-symbols-outlined">code</span>
+                        Vibe coders
+                    </div>
+<div class="flex items-center gap-2 font-headline-md text-headline-md">
+<span class="material-symbols-outlined">auto_awesome</span>
+                        AI builders
+                    </div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-32">
+<div class="max-w-4xl mx-auto px-gutter text-center bg-inverse-surface text-inverse-on-surface rounded-3xl p-16 shadow-2xl relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-12 -left-12 w-48 h-48 bg-primary-container/20 rounded-full blur-3xl"></div>
+<h2 class="font-headline-xl text-headline-xl mb-6">Stop guessing. Start knowing.</h2>
+<p class="font-body-lg text-body-lg opacity-80 mb-10 max-w-xl mx-auto">Join 500+ builders using BetaBee to refine their landing pages before spending a dollar on ads.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="px-8 py-4 bg-primary-container text-on-primary-container rounded-xl font-bold text-body-lg hover:scale-105 transition-all">
+                        Get your first report
+                    </button>
+</div>
+<p class="mt-6 text-label-md text-surface-variant">No credit card required for first run.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-dim w-full mt-xl border-t border-outline-variant">
+<div class="py-lg px-gutter max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-2">
+<img alt="BetaBee Logo" class="w-6 h-6 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyjCk01GHI-xY5G5G0vHbxR0npPSTjH7JwfooTLtMcEDC3NGYadoRqWg0DdqdVCnVWIIzX-B9mDLauusah1I6EZRZ9IiTFWZLEjkfB6r4MsTlQUkbjZuSiWhlLLnuRYS8PbB6OrsfI0IyrRiT45FclHKojZ14Pz4r0NFd9R4dfEXvvUZ_wcB05xH-424vWz5-xEQ8w4b91AH_2HwfTsCRtSZuANGhNt4-3UjV187fkPZV5MMMjFOUo_Q"/>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">BetaBee</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md opacity-90">© 2024 BetaBee AI. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 text-label-md font-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-all opacity-90 hover:opacity-100 hover:underline decoration-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-all opacity-90 hover:opacity-100 hover:underline decoration-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-all opacity-90 hover:opacity-100 hover:underline decoration-primary" href="#">Contact Us</a>
+<a class="hover:text-primary transition-all opacity-90 hover:opacity-100 hover:underline decoration-primary" href="#">Twitter</a>
+<a class="hover:text-primary transition-all opacity-90 hover:opacity-100 hover:underline decoration-primary" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.98)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = '';
+            });
+        });
+
+        // Simple parallax for the hive grid background
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.pageYOffset;
+            document.querySelector('.hive-grid').style.backgroundPositionY = -(scrollPos * 0.1) + 'px';
+        });
+    </script>
+</body></html>

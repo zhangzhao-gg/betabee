@@ -1,0 +1,94 @@
+<!--
+  [INPUT]: 依赖 styles.css 的视觉系统与 app.js 的浏览器状态机
+  [OUTPUT]: 对外提供 BetaBee 首页、分析表单、过程、报告和错误视图挂载点
+  [POS]: public 的 SPA 语义骨架，是用户进入完整分析闭环的唯一页面入口
+  [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="输入产品网址，让一群差异化 AI 用户告诉你他们看懂了什么、为什么感兴趣、在哪里困惑，以及最应该先改什么。">
+  <meta name="theme-color" content="#f8b928">
+  <title>BetaBee — Your first 100 AI users</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="BetaBee 首页">
+      <span class="bee-logo" aria-hidden="true"><i></i></span>
+      <span>BetaBee</span>
+    </a>
+    <nav class="site-nav" aria-label="主要导航">
+      <a href="#how">如何工作</a>
+      <a href="#outcome">你会得到什么</a>
+      <span class="mode-pill" id="mode-pill"><i></i><span>正在连接</span></span>
+      <a class="nav-button" href="#analyze">分析产品</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div id="app" aria-live="polite">
+      <section class="hero shell" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Synthetic user research</p>
+          <h1>在真实用户之前，<br>先问问 <mark>AI 用户</mark>。</h1>
+          <p class="hero-lead">输入产品网址，BetaBee 会从不同目标用户的视角阅读你的产品，找出定位、信任和转化中最值得先改的问题。</p>
+          <div class="trust-row"><span>无需账号</span><span>只读公开页面</span><span>约 1–2 分钟</span></div>
+        </div>
+        <div class="analysis-card" id="analyze">
+          <div class="card-heading"><span class="step-label">START AN ANALYSIS</span><span class="live-dot">LIVE</span></div>
+          <h2>让第一批用户进来看看。</h2>
+          <form id="analysis-form">
+            <label class="field url-field"><span>产品网址</span><span class="input-wrap"><span class="input-prefix">↗</span><input name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourproduct.com" maxlength="2048" required></span></label>
+            <button class="primary-button" type="submit"><span>开始分析</span><span aria-hidden="true">→</span></button>
+            <button class="advanced-toggle" type="button" aria-expanded="false" aria-controls="advanced-fields"><span>＋ 添加更多上下文</span><small>可选，但会让画像更准确</small></button>
+            <div class="advanced-fields" id="advanced-fields" hidden>
+              <label class="field"><span>产品名称 <small>可选</small></span><input name="productName" type="text" maxlength="100" placeholder="例如 BetaBee"></label>
+              <label class="field"><span>目标用户 <small>可选</small></span><input name="targetAudience" type="text" maxlength="300" placeholder="例如使用 AI 编程的独立开发者"></label>
+              <label class="field field-wide"><span>最想验证什么 <small>可选</small></span><textarea name="feedbackFocus" maxlength="300" rows="3" placeholder="例如：用户能否理解首页定位，是否愿意注册"></textarea></label>
+            </div>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+          <div class="example-row"><span>试试分析</span><button type="button" data-example="linear.app">linear.app</button><button type="button" data-example="notion.so/product">notion.so</button></div>
+        </div>
+      </section>
+
+      <section class="problem-band">
+        <div class="shell problem-grid"><p class="band-index">01 / THE GAP</p><h2>产品一天做完，<br>用户反馈却要等几周。</h2><p>AI 已经降低了“做出来”的门槛。BetaBee 补上另一半：在投放之前，让创作者知道陌生用户是否看懂、信任并愿意行动。</p></div>
+      </section>
+
+      <section class="section shell" id="how">
+        <div class="section-heading"><div><p class="eyebrow"><span></span> One input. One clear report.</p><h2>不用配置测试任务。<br>只需一个网址。</h2></div><p>BetaBee 只读取产品公开信息，不点击、不注册、不越过权限边界。</p></div>
+        <div class="steps">
+          <article><span class="step-number">01</span><i>↗</i><h3>读取产品</h3><p>提取页面标题、文案、功能、导航、定价和常见问题。</p></article>
+          <article><span class="step-number">02</span><i>⌁</i><h3>理解定位</h3><p>判断产品解决什么问题、服务谁，以及希望用户采取什么行动。</p></article>
+          <article><span class="step-number">03</span><i>◎</i><h3>组建用户群</h3><p>生成新手、专业、价格敏感、低耐心和怀疑型等差异化画像。</p></article>
+          <article><span class="step-number">04</span><i>✓</i><h3>给出优先级</h3><p>聚合重复出现的困惑、流失原因和最值得先改的三到五件事。</p></article>
+        </div>
+      </section>
+
+      <section class="section outcome-section" id="outcome">
+        <div class="shell outcome-grid">
+          <div><p class="eyebrow light"><span></span> Not more feedback. Better decisions.</p><h2>不是堆满意见，<br>而是找到下一步。</h2><p>每位用户保留自己的判断，系统再从所有观点中寻找共性。你既能看到“谁为什么这么想”，也能知道团队明天先改什么。</p></div>
+          <div class="sample-report">
+            <div class="report-window"><span></span><span></span><span></span><small>BETABEE / REPORT</small></div>
+            <div class="sample-top"><div><small>PRODUCT CLARITY</small><strong>72</strong><span>/ 100</span></div><em>6 AI USERS</em></div>
+            <div class="sample-bar"><i></i></div>
+            <div class="sample-finding"><span class="finding-icon warn">!</span><p><small>最常见的困惑</small><b>用户看懂了功能，却没有理解你和替代方案有什么不同。</b></p></div>
+            <div class="sample-finding"><span class="finding-icon good">1</span><p><small>最应该先改</small><b>用真实输入—结果对照替换首屏的抽象能力描述。</b></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta shell"><span class="bee-large" aria-hidden="true">B</span><h2>Your first 100 AI users.</h2><p>别再猜用户会怎么想。让第一轮产品决策，有证据可循。</p><a class="primary-button inline-button" href="#analyze">开始第一次分析 <span>→</span></a></section>
+    </div>
+  </main>
+
+  <footer><div class="shell"><a class="brand compact" href="#home"><span class="bee-logo" aria-hidden="true"><i></i></span><span>BetaBee</span></a><p>面向 vibe coding 时代的合成用户研究基础设施。</p><span>© 2026 BetaBee</span></div></footer>
+  <noscript><div class="noscript">BetaBee 需要 JavaScript 才能创建和查看分析报告。</div></noscript>
+</body>
+</html>

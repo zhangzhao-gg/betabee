@@ -1,0 +1,383 @@
+<!--
+  [INPUT]: 依赖 Tailwind CDN、Google Fonts 与 Material Symbols 的进度界面能力
+  [OUTPUT]: 对外提供网页读取、产品理解与 AI 用户生成的过程反馈
+  [POS]: ui 模块的分析过程页原型，连接任务提交与最终反馈报告
+  [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
+-->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BetaBee | AI Reviewing Your Product</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#684000",
+                    "outline-variant": "#d3c5ac",
+                    "surface-dim": "#dadada",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "inverse-primary": "#f9bd22",
+                    "secondary-fixed": "#ffddb8",
+                    "on-surface": "#1a1c1c",
+                    "secondary": "#855300",
+                    "on-tertiary-fixed": "#121c28",
+                    "secondary-container": "#fea619",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-tertiary-container": "#4a5462",
+                    "outline": "#817661",
+                    "inverse-on-surface": "#f0f1f1",
+                    "primary-container": "#fbbf24",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-variant": "#e2e2e2",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#6c4f00",
+                    "on-tertiary-fixed-variant": "#3e4755",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc7d8",
+                    "tertiary-fixed": "#d9e3f4",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-background": "#1a1c1c",
+                    "tertiary": "#555f6d",
+                    "surface-bright": "#f9f9f9",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#795900",
+                    "tertiary-container": "#bfc9da",
+                    "primary-container": "#FEF3C7",
+                    "primary-fixed-dim": "#f9bd22",
+                    "on-secondary-fixed": "#2a1700",
+                    "primary": "#795900",
+                    "on-error-container": "#93000a",
+                    "surface": "#f9f9f9",
+                    "background": "#f9f9f9",
+                    "inverse-surface": "#2f3131",
+                    "on-primary-fixed": "#261a00",
+                    "on-primary-fixed-variant": "#5c4300",
+                    "on-surface-variant": "#4f4633",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#ffdf9f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "40px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "max-width": "1200px",
+                    "md": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .persona-pulse {
+            animation: softPulse 3s infinite ease-in-out;
+        }
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); }
+            50% { transform: scale(1.02); box-shadow: 0 10px 30px rgba(251, 191, 36, 0.1); }
+        }
+        .hive-grid {
+            background-image: radial-gradient(#d3c5ac 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.2;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .step-active::before {
+            content: "";
+            position: absolute;
+            left: -1px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #FBBF24;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface overflow-x-hidden min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm z-50">
+<div class="flex justify-between items-center h-16 px-gutter max-w-max-width mx-auto">
+<div class="flex items-center gap-sm">
+<img alt="BetaBee Logo" class="w-8 h-8 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyjCk01GHI-xY5G5G0vHbxR0npPSTjH7JwfooTLtMcEDC3NGYadoRqWg0DdqdVCnVWIIzX-B9mDLauusah1I6EZRZ9IiTFWZLEjkfB6r4MsTlQUkbjZuSiWhlLLnuRYS8PbB6OrsfI0IyrRiT45FclHKojZ14Pz4r0NFd9R4dfEXvvUZ_wcB05xH-424vWz5-xEQ8w4b91AH_2HwfTsCRtSZuANGhNt4-3UjV187fkPZV5MMMjFOUo_Q"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">BetaBee</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">How it works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Demo</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Report</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+</nav>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-lg font-label-md hover:bg-opacity-90 transition-all duration-200 shadow-sm">
+                Try BetaBee
+            </button>
+</div>
+</header>
+<main class="flex-grow max-w-max-width mx-auto px-gutter w-full py-xl flex flex-col md:flex-row gap-xl relative">
+<!-- Background Decor -->
+<div class="absolute inset-0 hive-grid -z-10 pointer-events-none"></div>
+<!-- Left Content: Header & Personas -->
+<div class="flex-grow space-y-xl">
+<section class="max-w-2xl">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-md">
+                    BetaBee is reviewing your product
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    We’re reading your website, understanding your product, and generating your first AI users. This usually takes about 60 seconds.
+                </p>
+</section>
+<!-- Central Animation Area (Bento-style Persona Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-lg relative min-h-[400px]">
+<!-- Persona Card 1 -->
+<div class="persona-pulse bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col gap-md transition-all duration-300 hover:border-primary/50 fade-in-up" style="animation-delay: 0.1s">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-md font-bold">Alex, indie hacker</h3>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">EARLY ADOPTER</span>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-3/4 bg-primary shimmer"></div>
+</div>
+<p class="font-body-sm text-body-sm italic text-on-surface-variant">"Is there a free tier for solo devs?"</p>
+</div>
+<div class="flex gap-xs items-center mt-auto">
+<span class="material-symbols-outlined text-[16px] text-primary">circle</span>
+<span class="text-label-md text-primary font-semibold">Analyzing pricing page...</span>
+</div>
+</div>
+<!-- Persona Card 2 -->
+<div class="persona-pulse bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col gap-md transition-all duration-300 hover:border-primary/50 fade-in-up" style="animation-delay: 0.4s">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined">person_4</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-md font-bold">Mina, first-time user</h3>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">GENERAL USER</span>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-1/2 bg-secondary shimmer"></div>
+</div>
+<p class="font-body-sm text-body-sm italic text-on-surface-variant">"I need to know how this solves my specific problem..."</p>
+</div>
+<div class="flex gap-xs items-center mt-auto">
+<span class="material-symbols-outlined text-[16px] text-secondary">explore</span>
+<span class="text-label-md text-secondary font-semibold">Reviewing value prop...</span>
+</div>
+</div>
+<!-- Floating Interaction Log (Live Status) -->
+<div class="sm:col-span-2 bg-surface-container-low border border-outline-variant/50 p-md rounded-xl flex flex-col gap-sm overflow-hidden h-32 relative">
+<div class="flex items-center justify-between text-label-md text-on-surface-variant border-b border-outline-variant pb-2">
+<span>LIVE ENGINE LOG</span>
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+</div>
+<div class="space-y-xs font-mono text-[13px] text-on-surface-variant" id="status-log">
+<div class="flex items-center gap-sm">
+<span class="text-primary font-bold">●</span>
+<span>Looking for pricing details...</span>
+</div>
+<div class="flex items-center gap-sm opacity-60">
+<span class="text-secondary font-bold">●</span>
+<span>Unsure who this is for... testing segments.</span>
+</div>
+<div class="flex items-center gap-sm opacity-30">
+<span class="text-outline font-bold">●</span>
+<span>Interested in the main feature: Real-time analysis...</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Stepper & Status -->
+<aside class="w-full md:w-80 shrink-0">
+<div class="sticky top-24 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h2 class="font-label-md text-label-md text-primary mb-lg tracking-widest uppercase">Analysis Progress</h2>
+<div class="space-y-xl relative">
+<!-- Progress Line -->
+<div class="absolute left-[11px] top-2 bottom-2 w-[2px] bg-outline-variant"></div>
+<!-- Step 1: Done -->
+<div class="relative pl-xl">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm z-10">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Reading content</p>
+<p class="text-label-sm text-on-surface-variant">2,400 words indexed</p>
+</div>
+</div>
+<!-- Step 2: Active -->
+<div class="relative pl-xl step-active">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm border border-primary z-10">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+</div>
+<div>
+<p class="font-label-md text-primary font-bold">Understanding positioning</p>
+<p class="text-label-sm text-primary/70">Identifying competitors...</p>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="relative pl-xl opacity-40">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant z-10"></div>
+<div>
+<p class="font-label-md">Generating personas</p>
+<p class="text-label-sm">Awaiting engine...</p>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="relative pl-xl opacity-40">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant z-10"></div>
+<div>
+<p class="font-label-md">Simulating impressions</p>
+<p class="text-label-sm">Not started</p>
+</div>
+</div>
+<!-- Step 5: Pending -->
+<div class="relative pl-xl opacity-40">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant z-10"></div>
+<div>
+<p class="font-label-md">Writing report</p>
+<p class="text-label-sm">Not started</p>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-outline-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Estimated completion in <span class="font-bold text-on-surface">45 seconds</span>
+</p>
+</div>
+</div>
+</aside>
+</div></main>
+<!-- Footer -->
+<footer class="w-full mt-xl bg-surface-container dark:bg-surface-dim border-t border-outline-variant py-lg px-gutter max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center">
+<div class="flex items-center gap-sm mb-md md:mb-0">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">BetaBee AI</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-md font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim">
+<a class="text-on-surface-variant hover:text-primary hover:underline decoration-primary transition-all opacity-90 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary hover:underline decoration-primary transition-all opacity-90 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary hover:underline decoration-primary transition-all opacity-90 hover:opacity-100" href="#">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary hover:underline decoration-primary transition-all opacity-90 hover:opacity-100" href="#">Twitter</a>
+<a class="text-on-surface-variant hover:text-primary hover:underline decoration-primary transition-all opacity-90 hover:opacity-100" href="#">LinkedIn</a>
+</nav>
+<div class="mt-md md:mt-0 font-label-md text-label-md text-on-surface-variant opacity-70">
+            © 2024 BetaBee AI. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Simple log interaction simulation
+        const messages = [
+            "Scanning hero section keywords...",
+            "Indexing CSS classes for layout structure...",
+            "Persona 'Alex' is confused by the footer links.",
+            "Detecting SaaS pricing models: Monthly vs Yearly found.",
+            "Persona 'Mina' appreciates the clear CTA.",
+            "Testing button visibility on mobile breakpoints...",
+            "Drafting initial accessibility score...",
+            "Simulating click patterns for 'First Time' persona."
+        ];
+
+        const logContainer = document.getElementById('status-log');
+        let index = 0;
+
+        function updateLog() {
+            const first = logContainer.children[0];
+            const second = logContainer.children[1];
+            const third = logContainer.children[2];
+
+            // Cycle styles
+            third.remove();
+
+            const newLog = document.createElement('div');
+            newLog.className = 'flex items-center gap-sm opacity-0 transition-opacity duration-500';
+            newLog.innerHTML = `<span class="text-primary font-bold">●</span> <span>${messages[index]}</span>`;
+
+            logContainer.prepend(newLog);
+
+            // Trigger animation
+            setTimeout(() => {
+                newLog.classList.replace('opacity-0', 'opacity-100');
+                logContainer.children[1].style.opacity = '0.6';
+                logContainer.children[2].style.opacity = '0.3';
+            }, 50);
+
+            index = (index + 1) % messages.length;
+        }
+
+        setInterval(updateLog, 3000);
+    </script>
+</body></html>
